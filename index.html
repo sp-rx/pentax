@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pentax Price List</title>
+<style>
+:root{--bg:#f6f2f5;--card:#fff;--ink:#2b1f28;--mute:#7a6b77;--pri:#7b1a5e;--pri2:#d9c3d4;--line:#e6dce3;--on:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1319;--card:#271b24;--ink:#f1e8ef;--mute:#b3a1ae;--pri:#d58bbb;--pri2:#4a2c41;--line:#3a2935;--on:#1b1319}}
+:root[data-theme="dark"]{--bg:#1b1319;--card:#271b24;--ink:#f1e8ef;--mute:#b3a1ae;--pri:#d58bbb;--pri2:#4a2c41;--line:#3a2935;--on:#1b1319}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#bg{position:fixed;inset:0;z-index:-1;background-size:cover;background-position:center}
+#bg::after{content:"";position:absolute;inset:0;background:var(--bg);opacity:.5}
+.wrap{max-width:1000px;margin:0 auto;padding:20px 16px 40px}
+.hdr{background:color-mix(in srgb,var(--bg) 88%,transparent);border-radius:12px;padding:10px 14px;margin:14px 0 16px}
+h1{margin:0;font-size:22px;color:var(--pri);letter-spacing:.02em}
+.sub{color:var(--mute);margin:2px 0 0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end}
+label.f{display:flex;flex-direction:column;font-size:12px;color:var(--mute);gap:4px}
+input[type=number],input[type=text]{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 9px;width:130px}
+.grp{margin-bottom:10px}.grp:last-child{margin:0}
+.lbl{font-size:12px;color:var(--mute);margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 16px;border-radius:999px;font:inherit;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--pri);color:var(--on);border-color:var(--pri)}
+.chip[disabled]{opacity:.35;cursor:not-allowed}
+.head{margin:18px 0 10px}.head h2{margin:0;font-size:18px;display:inline-block;background:color-mix(in srgb,var(--bg) 88%,transparent);border-radius:8px;padding:2px 8px}
+.grid{display:flex;flex-direction:column;gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.card summary{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px 16px;cursor:pointer}
+.card summary::-webkit-details-marker{display:none}
+.card summary>div:first-child{flex:1;min-width:170px}
+.card summary::after{content:"▾";color:var(--mute);transition:transform .2s}
+.card[open] summary::after{transform:rotate(180deg)}
+.name{font-weight:700;font-size:17px}
+.tag{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--pri);font-weight:600}
+.cols{display:flex;gap:22px;flex-wrap:wrap;justify-content:flex-end}
+.col{text-align:right;min-width:92px}
+.price{font-size:22px;font-weight:700;color:var(--pri)}
+.price span{font-size:12px;font-weight:500;color:var(--mute);margin-right:3px}
+.col.na .price{color:var(--mute);font-weight:400}
+.rd{font-size:11px;color:var(--mute)}
+.detail{padding:0 16px 16px}
+/* image slot: used for banner, product images and lens guide images */
+.pimg{position:relative;width:100%;max-width:520px;aspect-ratio:16/10;margin:0 auto;background:var(--pri2);border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:13px;text-align:center;padding:12px}
+.pimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:var(--card)}
+.pimg.banner{max-width:none;aspect-ratio:3/1;border-radius:12px}
+.pimg.banner img,.pimg.cover img{object-fit:cover}
+.guide{margin-top:26px}
+.guide h2{margin:0 0 10px;font-size:18px;display:inline-block;background:color-mix(in srgb,var(--bg) 88%,transparent);border-radius:8px;padding:2px 8px}
+.gtiles{display:grid;grid-template-columns:1fr;gap:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.tile .pimg{max-width:none;border-radius:0;aspect-ratio:16/10}
+.tile .tb{padding:12px 14px 16px}
+.tile h3{margin:0 0 4px;font-size:17px;color:var(--pri)}
+.tile p{margin:0;color:var(--mute);font-size:14px}
+.note{font-size:12px;color:var(--mute);margin-top:18px;background:color-mix(in srgb,var(--bg) 88%,transparent);border-radius:8px;padding:4px 8px;display:inline-block}
+input[type=number],input[type=text]{font-size:16px}
+button,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+/* iPad portrait and other tablet widths */
+@media (min-width:700px){
+.wrap{max-width:820px;padding:28px 24px 48px}
+h1{font-size:28px}.sub{font-size:16px}
+input[type=number],input[type=text]{font-size:18px;padding:12px 14px;width:190px;min-height:48px}
+.chips{gap:10px}
+.chip{font-size:15px;padding:8px 22px}
+.lbl,label.f{font-size:13px}
+.head h2{font-size:22px}
+.card summary{padding:18px 22px;flex-wrap:nowrap;gap:18px}
+.card summary>div:first-child{min-width:190px}
+.name{font-size:20px}
+.tag{font-size:12px}
+.cols{flex-wrap:nowrap;gap:12px}
+.col{min-width:96px}
+.price{font-size:26px}
+.rd{font-size:13px}
+.detail{padding:0 22px 22px}
+.pimg{max-width:640px}
+.gtiles{grid-template-columns:repeat(3,1fr)}
+.tile .pimg{aspect-ratio:4/3}
+.tile p{font-size:14px}
+.note{font-size:14px}
+}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<div class="wrap">
+  <div id="banner"></div>
+  <div class="hdr">
+    <h1>PENTAX LENSES</h1>
+  </div>
+
+  <div style="display:none" class="panel">
+    <div class="row">
+      <label class="f">Base price: Allfocus Edge 1.50 INC 2.0<input type="number" id="base" min="0" step="1"></label>
+      <label class="f">Currency<input type="text" id="cur" value="RM" style="width:70px"></label>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="grp"><div class="lbl">Category</div><div class="chips" id="cat"></div></div>
+    <div class="grp"><div class="lbl">Index</div><div class="chips" id="idx"></div></div>
+    <div class="grp"><div class="lbl">Lens type</div><div class="chips" id="typ"></div></div>
+  </div>
+
+  <div class="head"><h2 id="title"></h2></div>
+  <div class="grid" id="grid"></div>
+
+  <div class="guide">
+    <h2>Know your lenses</h2>
+    <div class="gtiles" id="guide"></div>
+  </div>
+
+  <p class="note">Ready dates are counted in days from today; weekends roll to Monday.</p>
+</div>
+
+<script>
+/* ============================================================
+   0. SITE IMAGES & LENS GUIDE (fill in the paths; leave "" to show an empty slot)
+   ============================================================ */
+var SITE = {
+  banner:     "images/banner.jpg",       // wide image at the top (best around 1500 × 500)
+  background: "images/background.jpg"    // page background (shows behind the cards, softly faded)
+};
+
+var GUIDE = [
+  {title:"Sensity lenses",  img:"images/guide-sensity.jpg",
+   text:"Sensity lenses darken automatically in sunlight and clear again indoors, so one pair works both inside and out."},
+  {title:"Polarised lenses", img:"images/guide-polarised.jpg",
+   text:"Polarised lenses cut glare from reflective surfaces such as roads, water and car bonnets, for sharper and more comfortable vision outdoors."},
+  {title:"Aspheric lenses",  img:"images/guide-aspheric.jpg",
+   text:"Aspheric lenses use a flatter, more gradual curve, making them slimmer and lighter with less edge distortion."}
+];
+
+/* ============================================================
+   1. SETTINGS
+   ============================================================ */
+var BASE_DEFAULT = 2100 * 1.45;   // Allfocus Edge Clear 1.50 INC 2.0, the one price everything is tied to
+var ROUND_UP_TO  = 50;
+var TYPES = ["Clear","Sensity","Polarised"];
+var IDX   = ["1.55","1.60","1.67","1.74"];
+
+// Category buttons: value = start of the product "group" text, label = button text
+var CATS = [
+  {v:"All",           label:"All"},
+  {v:"Single Vision", label:"Single vision only"},
+  {v:"Progressive",   label:"Progressive only"},
+  {v:"Functional",    label:"Functional only"}
+];
+
+/* ============================================================
+   1b. LEAD TIME RULES (days)
+       Order of priority for each lens:
+         1. LEADS["productId"+"Type"]  e.g. LEADS["edgePolarised"]=20   (manual override)
+         2. INDEX_LEAD for the index (all 1.74 = 14 days), except products in INDEX_LEAD_EXEMPT (stock)
+         3. LEAD_BASE[category][type] + PRODUCT_EXTRA[productId]
+   ============================================================ */
+var LEAD_BASE = {
+  "Progressive":   {Clear:10, Sensity:12, Polarised:16},
+  "Functional":    {Clear:10, Sensity:12, Polarised:16},
+  "Single Vision": {Clear:10, Sensity:12, Polarised:16}
+};
+var PRODUCT_EXTRA = {edge:3};              // most expensive progressive: +3 days
+var INDEX_LEAD = {"1.74":14};              // every 1.74 takes 14 days
+var INDEX_LEAD_EXEMPT = ["stock"];         // ...unless it is a stock lens
+var LEADS = {stockClear:4, stockSensity:4, stockPolarised:4};   // Single Vision Start (stock lens) = 4 days
+
+/* ============================================================
+   2. PRODUCT LIST (order here = order on the page)
+      group must start with "Progressive", "Functional" or "Single Vision" (this drives the category buttons)
+   ============================================================ */
+var FAMILIES = [
+  {id:"edge",     name:"Allfocus Edge",       group:"Progressive · Personalised Freeform"},
+  {id:"vista",    name:"Allfocus Vista",      group:"Progressive · Premium Freeform"},
+  {id:"pro",      name:"Allfocus Pro",        group:"Progressive · Premium Freeform"},
+  {id:"allfocus", name:"Allfocus Start",      group:"Progressive · Entry Level Freeform"},
+  {id:"office",   name:"Office View",         group:"Functional · Freeform"},
+  {id:"energy",   name:"Relieve",             group:"Functional · Freeform Speciality"},
+  {id:"das",      name:"Ultra Single Vision", group:"Single Vision · Double Aspheric"},
+  {id:"asp",      name:"Custom Single Vision",group:"Single Vision · Aspheric"},
+  {id:"stock",    name:"Single Vision Start", group:"Single Vision · Stock"}
+];
+
+/* ============================================================
+   3. PRODUCT IMAGES (JPEG per product: edit the paths, or leave "" for none)
+   ============================================================ */
+var IMG = {
+  // Progressive
+  edge:     "images/allfocus-edge.jpg",
+  vista:    "images/allfocus-vista.jpg",
+  pro:      "images/allfocus-pro.jpg",
+  allfocus: "images/allfocus.jpg",
+  office:   "images/pentax-office.jpg",
+  energy:   "images/pentax-energy.jpg",
+  // Single vision
+  das:      "images/pentax-das.jpg",
+  asp:      "images/pentax-asp.jpg",
+  stock:    "images/pentax-asp-stock.jpg"
+};
+
+/* ============================================================
+   4. MULTIPLIERS  (price = base price × multiplier)
+      Edit any number below. Format: product → lens type → index → multiplier.
+      Worked out as chart INC 2.0 value ÷ 2100 (stock lenses use the INC / INC Blue columns).
+   ============================================================ */
+var M = {
+edge:{
+  Clear:       {"1.55":1.056,"1.59":1.141,"1.60":1.141,"1.67":1.227,"1.74":1.529},
+  Sensity:{"1.55":1.227,"1.59":1.313,"1.60":1.313,"1.67":1.399},
+  Polarised:   {"1.55":1.399,"1.59":1.571,"1.60":1.571}
+},
+vista:{
+  Clear:       {"1.55":0.927,"1.59":1.013,"1.60":1.013,"1.67":1.099,"1.74":1.399},
+  Sensity:{"1.55":1.099,"1.59":1.185,"1.60":1.185,"1.67":1.271},
+  Polarised:   {"1.55":1.271,"1.59":1.443,"1.60":1.571}
+},
+pro:{
+  Clear:       {"1.50":0.669,"1.55":0.712,"1.59":0.755,"1.60":0.755,"1.67":0.841,"1.74":1.141},
+  Sensity:{"1.50":0.927,"1.55":0.970,"1.59":1.013,"1.60":1.013,"1.67":1.099},
+  Polarised:   {"1.50":1.013,"1.59":1.185,"1.60":1.185}
+},
+allfocus:{
+  Clear:       {"1.50":0.498,"1.55":0.540,"1.59":0.583,"1.60":0.583,"1.67":0.669,"1.74":0.970},
+  Sensity:{"1.50":0.755,"1.55":0.798,"1.59":0.841,"1.60":0.841,"1.67":0.927},
+  Polarised:   {"1.50":0.841,"1.59":1.013,"1.60":1.013}
+},
+office:{
+  Clear:       {"1.50":0.454,"1.55":0.498,"1.59":0.540,"1.60":0.540,"1.67":0.626}
+},
+energy:{
+  Clear:       {"1.50":0.412,"1.55":0.454,"1.59":0.498,"1.60":0.498,"1.67":0.583,"1.74":0.798},
+  Sensity:{"1.50":0.669,"1.55":0.712,"1.59":0.755,"1.60":0.755,"1.67":0.841},
+  Polarised:   {"1.50":0.777,"1.59":0.949,"1.60":0.949}
+},
+das:{
+  Clear:       {"1.55":0.476,"1.60":0.524,"1.67":0.619,"1.74":0.857},
+  Sensity:{"1.55":0.762,"1.60":0.809,"1.67":0.833}
+},
+asp:{
+  Clear:       {"1.50":0.309,"1.55":0.357,"1.59":0.405,"1.60":0.405,"1.67":0.500,"1.74":0.738},
+  Sensity:{"1.50":0.595,"1.55":0.643,"1.60":0.690,"1.67":0.786}
+},
+stock:{
+  Clear:       {"1.55":0.19,"1.60":0.220,"1.67":0.262,"1.74":0.424},
+  Sensity:{"1.55":0.433}
+}
+};
+
+/* ============================================================
+   5. PAGE LOGIC (no need to edit below)
+   ============================================================ */
+var st={idx:"1.55",typ:"All",cat:"Single Vision"},openS={};
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function slot(src,alt,cls,label){
+  return '<div class="pimg '+(cls||"")+'"><span>'+esc(src?src+" – "+(label||"image")+" coming soon":"No image set")+'</span>'+
+    (src?'<img alt="'+esc(alt)+'" src="'+esc(src)+'" onerror="this.remove()">':'')+'</div>'}
+function has(f,t,i){return M[f.id][t]&&M[f.id][t][i]}
+function inCat(f){return st.cat==="All"||f.group.indexOf(st.cat)===0}
+function catLabel(v){return CATS.filter(function(c){return c.v===v})[0].label}
+function baseVal(){return parseFloat($("base").value)||0}
+function priceOf(m){return Math.ceil(Math.round(baseVal()*m)/ROUND_UP_TO)*ROUND_UP_TO}
+function lead(f,t){
+  var k=f.id+t;
+  if(LEADS[k]!=null)return LEADS[k];
+  if(INDEX_LEAD[st.idx]!=null&&INDEX_LEAD_EXEMPT.indexOf(f.id)<0)return INDEX_LEAD[st.idx];
+  var cat=f.group.split(" · ")[0],b=(LEAD_BASE[cat]||LEAD_BASE.Progressive)[t];
+  return b+(PRODUCT_EXTRA[f.id]||0)}
+function leadDate(n){var d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);
+  var w=d.getDay();if(w===6)d.setDate(d.getDate()+2);else if(w===0)d.setDate(d.getDate()+1);return d}
+function fmtShort(d){return d.toLocaleDateString("en-GB",{day:"numeric",month:"short"})}
+
+function chips(el,arr,key,avail,lab){el.innerHTML="";
+  arr.forEach(function(x){var b=document.createElement("button");b.className="chip";b.textContent=lab?lab(x):x;
+    b.setAttribute("aria-pressed",st[key]===x);if(avail&&!avail(x))b.disabled=true;
+    b.onclick=function(){st[key]=x;render()};el.appendChild(b)})}
+
+function render(){
+  var fams=FAMILIES.filter(inCat);
+  var okT=function(t){return fams.some(function(f){return has(f,t,st.idx)})};
+  var okI=function(i){return fams.some(function(f){return TYPES.some(function(t){return has(f,t,i)})})};
+  if(!okI(st.idx))st.idx=IDX.filter(okI)[0]||st.idx;
+  if(st.typ!=="All"&&!okT(st.typ))st.typ="All";
+  chips($("cat"),CATS.map(function(c){return c.v}),"cat",null,catLabel);
+  chips($("idx"),IDX,"idx",okI);
+  chips($("typ"),["All"].concat(TYPES),"typ",function(t){return t==="All"||okT(t)});
+  list()}
+
+function list(){
+  var cur=esc($("cur").value);
+  var want=TYPES.filter(function(t){return st.typ==="All"||t===st.typ});
+  var shown=FAMILIES.filter(function(f){return inCat(f)&&want.some(function(t){return has(f,t,st.idx)})});
+  var ts=want.filter(function(t){return shown.some(function(f){return has(f,t,st.idx)})});
+  $("title").textContent=(st.typ==="All"?"All lenses":st.typ+" lenses")+(st.cat==="All"?"":" · "+st.cat)+" · Index "+st.idx;
+  var g=$("grid");g.innerHTML="";
+  if(!shown.length){g.innerHTML='<div class="panel">No products at this index.</div>';return}
+  shown.forEach(function(f){
+    var c=document.createElement("details");c.className="card";c.open=!!openS[f.id];
+    c.ontoggle=function(){openS[f.id]=c.open};
+    var cols="";
+    ts.forEach(function(t){
+      if(!has(f,t,st.idx)){cols+='<div class="col na"><div class="tag">'+t+'</div><div class="price">—</div></div>';return}
+      var n=lead(f,t),d=leadDate(n);
+      cols+='<div class="col"><div class="tag">'+t+'</div><div class="price"><span>'+cur+'</span>'+priceOf(M[f.id][t][st.idx]).toLocaleString()+'</div><div class="rd">'+n+' days · '+fmtShort(d)+'</div></div>'});
+    c.innerHTML='<summary><div><div class="name">'+esc(f.name)+'</div><div class="tag">'+esc(f.group)+'</div></div><div class="cols">'+cols+'</div></summary>'+
+      '<div class="detail">'+slot(IMG[f.id]||"",f.name,"","image")+'</div>';
+    g.appendChild(c)})}
+
+// banner, lens guide and background
+$("banner").innerHTML=slot(SITE.banner,"Pentax","banner","banner");
+$("guide").innerHTML=GUIDE.map(function(x){
+  return '<div class="tile">'+slot(x.img,x.title,"cover","image")+'<div class="tb"><h3>'+esc(x.title)+'</h3><p>'+esc(x.text)+'</p></div></div>'}).join("");
+if(SITE.background){var bi=new Image();bi.onload=function(){$("bg").style.backgroundImage='url("'+SITE.background+'")'};bi.src=SITE.background}
+
+$("base").value=BASE_DEFAULT;
+$("base").addEventListener("input",list);
+$("cur").addEventListener("input",list);
+render();
+</script>
+</body>
+</html>
