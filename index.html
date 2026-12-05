@@ -17,7 +17,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-ap
 .wrap{max-width:1000px;margin:0 auto;padding:20px 16px 40px}
 .hdr{background:color-mix(in srgb,var(--bg) 88%,transparent);border-radius:12px;padding:10px 14px;margin:14px 0 16px}
 h1{margin:0;font-size:22px;color:var(--pri);letter-spacing:.02em}
-.sub{color:var(--mute);margin:2px 0 0}
+.sub{color:var(--mute);margin:-5px 0 0}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
 .row{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end}
 label.f{display:flex;flex-direction:column;font-size:12px;color:var(--mute);gap:4px}
@@ -28,7 +28,12 @@ input[type=number],input[type=text]{font:inherit;color:var(--ink);background:var
 .chip{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 16px;border-radius:999px;font:inherit;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--pri);color:var(--on);border-color:var(--pri)}
 .chip[disabled]{opacity:.35;cursor:not-allowed}
-.head{margin:18px 0 10px}.head h2{margin:0;font-size:18px;display:inline-block;background:color-mix(in srgb,var(--bg) 88%,transparent);border-radius:8px;padding:2px 8px}
+/* slider-style filter: one full-width track per row, a sliding thumb marks the selection */
+.chips.seg{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(max-content,1fr);gap:0;padding:4px;background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow-x:auto;scrollbar-width:none}
+.chips.seg::-webkit-scrollbar{display:none}
+.seg .chip{position:relative;z-index:1;background:transparent;border:0;border-radius:10px;padding:10px 14px;text-align:center;white-space:nowrap;color:var(--mute);font-weight:600;transition:color .25s}
+.seg .chip[aria-pressed=true]{background:transparent;color:var(--on)}
+.seg .thumb{position:absolute;z-index:0;top:4px;bottom:4px;left:0;border-radius:10px;background:var(--pri);box-shadow:0 2px 10px -2px color-mix(in srgb,var(--pri) 60%,transparent);transition:transform .3s cubic-bezier(.4,.1,.2,1),width .3s cubic-bezier(.4,.1,.2,1),opacity .2s}
 .grid{display:flex;flex-direction:column;gap:10px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .card summary{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px 16px;cursor:pointer}
@@ -39,17 +44,26 @@ input[type=number],input[type=text]{font:inherit;color:var(--ink);background:var
 .name{font-weight:700;font-size:17px}
 .tag{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--pri);font-weight:600}
 .cols{display:flex;gap:22px;flex-wrap:wrap;justify-content:flex-end}
-.col{text-align:right;min-width:92px}
+.col{text-align:right;min-width:100px}
 .price{font-size:22px;font-weight:700;color:var(--pri)}
 .price span{font-size:12px;font-weight:500;color:var(--mute);margin-right:3px}
 .col.na .price{color:var(--mute);font-weight:400}
 .rd{font-size:11px;color:var(--mute)}
+/* "All" index view: same row layout, prices stay on the right and wrap into extra rows */
+.card.all .cols{flex:1 1 200px;flex-wrap:wrap;row-gap:12px}
 .detail{padding:0 16px 16px}
 /* image slot: used for banner, product images and lens guide images */
-.pimg{position:relative;width:100%;max-width:520px;aspect-ratio:16/10;margin:0 auto;background:var(--pri2);border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:13px;text-align:center;padding:12px}
+.pimg{position:relative;width:100%;max-width:520px;aspect-ratio:3/4;margin:0 auto;background:var(--pri2);border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:13px;text-align:center;padding:12px}
 .pimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:var(--card)}
-.pimg.banner{max-width:none;aspect-ratio:3/1;border-radius:12px}
-.pimg.banner img,.pimg.cover img{object-fit:cover}
+.pimg.banner{max-width:none;aspect-ratio:600/300;border-radius:12px;background:var(--bg)}
+.pimg.banner img{object-fit:contain;background:var(--card)}
+.pimg.cover img{object-fit:cover}
+.pimg .bs{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease}
+.pimg.banner .bs{object-fit:contain;background:var(--pri2)}
+.pimg .bs.on{opacity:1}
+.dots{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:8px;z-index:2}
+.dot{width:9px;height:9px;padding:0;border:0;border-radius:5px;background:rgba(255,255,255,.6);box-shadow:0 0 4px rgba(0,0,0,.35);cursor:pointer;transition:width .3s,background .3s}
+.dot.on{width:24px;background:#fff}
 .guide{margin-top:26px}
 .guide h2{margin:0 0 10px;font-size:18px;display:inline-block;background:color-mix(in srgb,var(--bg) 88%,transparent);border-radius:8px;padding:2px 8px}
 .gtiles{display:grid;grid-template-columns:1fr;gap:12px}
@@ -58,6 +72,28 @@ input[type=number],input[type=text]{font:inherit;color:var(--ink);background:var
 .tile .tb{padding:12px 14px 16px}
 .tile h3{margin:0 0 4px;font-size:17px;color:var(--pri)}
 .tile p{margin:0;color:var(--mute);font-size:14px}
+.tile{cursor:pointer;transition:transform .2s,box-shadow .2s}
+.tile:hover{transform:translateY(-3px);box-shadow:0 10px 26px -14px color-mix(in srgb,var(--pri) 60%,transparent)}
+.tile:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+.tile .more{margin-top:10px;font-size:12px;font-weight:600;color:var(--pri)}
+/* lightbox for the lens guide */
+.lb{position:fixed;inset:0;z-index:50;background:rgba(10,5,10,.8);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .25s;
+  padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+.lb[hidden]{display:none}
+.lb.show{opacity:1}
+.lbbox{padding:3%; position:relative;width:min(100%,900px);height:min(100%,1200px);display:flex;flex-direction:column;overflow:hidden;background:var(--card);border-radius:16px;transform:scale(.96);transition:transform .25s}
+.lb.show .lbbox{transform:none}
+.lbstage{position:relative;flex:1;min-height:0}
+.lbimg{position:absolute;inset:0;background:var(--pri2);display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:14px;text-align:center;padding:12px}
+.lbimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:var(--card)}
+.lbtx{flex:none;max-height:40%;overflow:auto;padding:18px 24px 26px}
+.lbtx h3{margin:0 0 8px;font-size:26px;color:var(--pri)}
+.lbtx p{margin:0;font-size:18px;line-height:1.6}
+.lbx,.lbn{position:absolute;z-index:3;width:46px;height:46px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.lbx{top:10px;right:10px}
+.lbn{display:none; top:50%;transform:translateY(-50%)}
+.lbn.prev{left:10px}.lbn.next{right:10px}
+@media (min-width:700px){.lbtx h3{font-size:30px}.lbtx p{font-size:20px}}
 .note{font-size:12px;color:var(--mute);margin-top:18px;background:color-mix(in srgb,var(--bg) 88%,transparent);border-radius:8px;padding:4px 8px;display:inline-block}
 input[type=number],input[type=text]{font-size:16px}
 button,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
@@ -69,17 +105,16 @@ input[type=number],input[type=text]{font-size:18px;padding:12px 14px;width:190px
 .chips{gap:10px}
 .chip{font-size:15px;padding:8px 22px}
 .lbl,label.f{font-size:13px}
-.head h2{font-size:22px}
 .card summary{padding:18px 22px;flex-wrap:nowrap;gap:18px}
 .card summary>div:first-child{min-width:190px}
 .name{font-size:20px}
 .tag{font-size:12px}
 .cols{flex-wrap:nowrap;gap:12px}
-.col{min-width:96px}
+.col{min-width:112px}
 .price{font-size:26px}
 .rd{font-size:13px}
 .detail{padding:0 22px 22px}
-.pimg{max-width:640px}
+.pimg{max-width:640px;aspect-ratio:3/4}
 .gtiles{grid-template-columns:repeat(3,1fr)}
 .tile .pimg{aspect-ratio:4/3}
 .tile p{font-size:14px}
@@ -93,6 +128,7 @@ input[type=number],input[type=text]{font-size:18px;padding:12px 14px;width:190px
   <div id="banner"></div>
   <div class="hdr">
     <h1>PENTAX LENSES</h1>
+    <p class="sub">All lenses blocks blue light. All lenses have coating warranty 1 year.</p>
   </div>
 
   <div style="display:none" class="panel">
@@ -108,7 +144,6 @@ input[type=number],input[type=text]{font-size:18px;padding:12px 14px;width:190px
     <div class="grp"><div class="lbl">Lens type</div><div class="chips" id="typ"></div></div>
   </div>
 
-  <div class="head"><h2 id="title"></h2></div>
   <div class="grid" id="grid"></div>
 
   <div class="guide">
@@ -116,31 +151,57 @@ input[type=number],input[type=text]{font-size:18px;padding:12px 14px;width:190px
     <div class="gtiles" id="guide"></div>
   </div>
 
-  <p class="note">Ready dates are counted in days from today; weekends roll to Monday.</p>
+  <p class="note">Lead times count working days (Mon to Fri) from today; weekends are skipped.</p>
+</div>
+
+<div id="lb" class="lb" role="dialog" aria-modal="true" aria-label="Lens guide" hidden>
+  <div class="lbbox">
+    <div class="lbstage">
+      <div class="lbimg" id="lbimg"></div>
+      <button class="lbx" id="lbx" aria-label="Close">✕</button>
+      <button class="lbn prev" id="lbp" aria-label="Previous">‹</button>
+      <button class="lbn next" id="lbnx" aria-label="Next">›</button>
+    </div>
+    <div class="lbtx"><h3 id="lbt"></h3><p id="lbd"></p></div>
+  </div>
 </div>
 
 <script>
 /* ============================================================
    0. SITE IMAGES & LENS GUIDE (fill in the paths; leave "" to show an empty slot)
    ============================================================ */
+var IMG_BASE = "https://sp-rx.github.io/pentax/";   // where the images live on GitHub
+var IMG_EXTS = [".jpg",".png",".jpeg",".JPG",".PNG",".webp"];   // tried in this order, so a .jpg or .png upload both work
+var BANNER_SECONDS = 5;                              // banner changes every 5 seconds
+function P(n){return IMG_BASE+"p"+n}   // no extension: P(5) = https://sp-rx.github.io/pentax/p5 (.jpg or .png is found automatically)
+/* FILE PLAN (upload these names to the GitHub folder)
+   p1 to p4   banner slides          p5          page background
+   p6 to p14  product images (see section 3)
+   p15 to p17 lens guide (Sensity, Polarised, Aspheric) */
 var SITE = {
-  banner:     "images/banner.jpg",       // wide image at the top (best around 1500 × 500)
-  background: "images/background.jpg"    // page background (shows behind the cards, softly faded)
+  banner:     [P(5), P(2), P(3), P(4)],       // rotating banner (best size about 1500 × 500); add or remove P(n) entries as needed
+  background: P(0)    // page background (shows behind the cards, softly faded)
 };
 
 var GUIDE = [
-  {title:"Sensity lenses",  img:"images/guide-sensity.jpg",
+  {title:"Sensity lenses",  img:P(15),
    text:"Sensity lenses darken automatically in sunlight and clear again indoors, so one pair works both inside and out."},
-  {title:"Polarised lenses", img:"images/guide-polarised.jpg",
-   text:"Polarised lenses cut glare from reflective surfaces such as roads, water and car bonnets, for sharper and more comfortable vision outdoors."},
-  {title:"Aspheric lenses",  img:"images/guide-aspheric.jpg",
-   text:"Aspheric lenses use a flatter, more gradual curve, making them slimmer and lighter with less edge distortion."}
+  {title:"Polarised lenses", img:P(16),
+   text:"Polarised lenses cut glare from reflective surfaces such as water for sharper and more comfortable vision outdoors."},
+  {title:"Aspheric lenses",  img:P(17),
+   text:"Aspheric lenses use a flatter, more gradual curve, making them slimmer and lighter with less edge distortion."},
+  {title:"Progressive lenses",  img:P(18),
+   text:"Progressive lenses come in a variety of design and technology to suit your needs."},
+  {title:"Pentax History",  img:P(19),
+   text:"Over a 100 years of history, Pentax has made lenses from camera to ophthalmics for consumers worldwide."},
+  {title:"Why Choose Pentax",  img:P(20),
+   text:"Pentax lenses uses wide-view imaging technology to achieve clearer vision all around."}
 ];
 
 /* ============================================================
    1. SETTINGS
    ============================================================ */
-var BASE_DEFAULT = 2100 * 1.45;   // Allfocus Edge Clear 1.50 INC 2.0, the one price everything is tied to
+var BASE_DEFAULT = 2100 * 1.3;   // Allfocus Edge Clear 1.50 INC 2.0, the one price everything is tied to
 var ROUND_UP_TO  = 50;
 var TYPES = ["Clear","Sensity","Polarised"];
 var IDX   = ["1.55","1.60","1.67","1.74"];
@@ -154,7 +215,7 @@ var CATS = [
 ];
 
 /* ============================================================
-   1b. LEAD TIME RULES (days)
+   1b. LEAD TIME RULES (working days: Saturdays and Sundays are not counted)
        Order of priority for each lens:
          1. LEADS["productId"+"Type"]  e.g. LEADS["edgePolarised"]=20   (manual override)
          2. INDEX_LEAD for the index (all 1.74 = 14 days), except products in INDEX_LEAD_EXEMPT (stock)
@@ -175,10 +236,10 @@ var LEADS = {stockClear:4, stockSensity:4, stockPolarised:4};   // Single Vision
       group must start with "Progressive", "Functional" or "Single Vision" (this drives the category buttons)
    ============================================================ */
 var FAMILIES = [
-  {id:"edge",     name:"Allfocus Edge",       group:"Progressive · Personalised Freeform"},
-  {id:"vista",    name:"Allfocus Vista",      group:"Progressive · Premium Freeform"},
+  {id:"edge",     name:"Allfocus Edge",       group:"Progressive · Premium Personalised Wide View"},
+  {id:"vista",    name:"Allfocus Vista",      group:"Progressive · Premium Wide View"},
   {id:"pro",      name:"Allfocus Pro",        group:"Progressive · Premium Freeform"},
-  {id:"allfocus", name:"Allfocus Start",      group:"Progressive · Entry Level Freeform"},
+  {id:"allfocus", name:"Allfocus Flex",      group:"Progressive · Entry Level Freeform"},
   {id:"office",   name:"Office View",         group:"Functional · Freeform"},
   {id:"energy",   name:"Relieve",             group:"Functional · Freeform Speciality"},
   {id:"das",      name:"Ultra Single Vision", group:"Single Vision · Double Aspheric"},
@@ -191,16 +252,16 @@ var FAMILIES = [
    ============================================================ */
 var IMG = {
   // Progressive
-  edge:     "images/allfocus-edge.jpg",
-  vista:    "images/allfocus-vista.jpg",
-  pro:      "images/allfocus-pro.jpg",
-  allfocus: "images/allfocus.jpg",
-  office:   "images/pentax-office.jpg",
-  energy:   "images/pentax-energy.jpg",
+  edge:     P(6),
+  vista:    P(7),
+  pro:      P(8),
+  allfocus: P(9),
+  office:   P(10),
+  energy:   P(11),
   // Single vision
-  das:      "images/pentax-das.jpg",
-  asp:      "images/pentax-asp.jpg",
-  stock:    "images/pentax-asp-stock.jpg"
+  das:      P(12),
+  asp:      P(13),
+  stock:    P(14)
 };
 
 /* ============================================================
@@ -222,12 +283,12 @@ vista:{
 pro:{
   Clear:       {"1.50":0.669,"1.55":0.712,"1.59":0.755,"1.60":0.755,"1.67":0.841,"1.74":1.141},
   Sensity:{"1.50":0.927,"1.55":0.970,"1.59":1.013,"1.60":1.013,"1.67":1.099},
-  Polarised:   {"1.50":1.013,"1.59":1.185,"1.60":1.185}
+  Polarised:   {"1.50":1.013,"1.55":1.052,"1.59":1.185,"1.60":1.185}
 },
 allfocus:{
   Clear:       {"1.50":0.498,"1.55":0.540,"1.59":0.583,"1.60":0.583,"1.67":0.669,"1.74":0.970},
   Sensity:{"1.50":0.755,"1.55":0.798,"1.59":0.841,"1.60":0.841,"1.67":0.927},
-  Polarised:   {"1.50":0.841,"1.59":1.013,"1.60":1.013}
+  Polarised:   {"1.50":0.841,"1.55":0.991,"1.59":1.013,"1.60":1.013}
 },
 office:{
   Clear:       {"1.50":0.454,"1.55":0.498,"1.59":0.540,"1.60":0.540,"1.67":0.626}
@@ -235,7 +296,7 @@ office:{
 energy:{
   Clear:       {"1.50":0.412,"1.55":0.454,"1.59":0.498,"1.60":0.498,"1.67":0.583,"1.74":0.798},
   Sensity:{"1.50":0.669,"1.55":0.712,"1.59":0.755,"1.60":0.755,"1.67":0.841},
-  Polarised:   {"1.50":0.777,"1.59":0.949,"1.60":0.949}
+  Polarised:   {"1.5":0.777,"1.55":0.927,"1.59":0.949,"1.60":0.949}
 },
 das:{
   Clear:       {"1.55":0.476,"1.60":0.524,"1.67":0.619,"1.74":0.857},
@@ -243,11 +304,13 @@ das:{
 },
 asp:{
   Clear:       {"1.50":0.309,"1.55":0.357,"1.59":0.405,"1.60":0.405,"1.67":0.500,"1.74":0.738},
-  Sensity:{"1.50":0.595,"1.55":0.643,"1.60":0.690,"1.67":0.786}
+  Sensity:{"1.50":0.595,"1.55":0.643,"1.60":0.690,"1.67":0.786},
+  Polarised:   {"1.50":0.612,"1.55":0.677,"1.59":0.710,"1.60":0.802}
+
 },
 stock:{
-  Clear:       {"1.55":0.19,"1.60":0.220,"1.67":0.262,"1.74":0.424},
-  Sensity:{"1.55":0.433}
+Clear:   {"1.55":0.175,"1.60":0.215,"1.67":0.287,"1.74":0.449},
+Sensity: {"1.55":0.38}
 }
 };
 
@@ -257,70 +320,141 @@ stock:{
 var st={idx:"1.55",typ:"All",cat:"Single Vision"},openS={};
 var $=function(i){return document.getElementById(i)};
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function slot(src,alt,cls,label){
-  return '<div class="pimg '+(cls||"")+'"><span>'+esc(src?src+" – "+(label||"image")+" coming soon":"No image set")+'</span>'+
-    (src?'<img alt="'+esc(alt)+'" src="'+esc(src)+'" onerror="this.remove()">':'')+'</div>'}
+var resolved={};   // remembers which file name worked for each image
+function tryLoad(base,cb,k){
+  // tries base + each extension in IMG_EXTS until one loads; cb gets the working URL, or "" if none
+  k=k||0;
+  if(resolved[base]!==undefined){cb(resolved[base]);return}
+  if(k>=IMG_EXTS.length){resolved[base]="";cb("");return}
+  var im=new Image();
+  im.onload=function(){resolved[base]=base+IMG_EXTS[k];cb(resolved[base])};
+  im.onerror=function(){tryLoad(base,cb,k+1)};
+  im.src=base+IMG_EXTS[k]}
+function slot(base,alt,cls,label){
+  return '<div class="pimg '+(cls||"")+'"'+(base?' data-src="'+esc(base)+'" data-alt="'+esc(alt)+'"':'')+'><span>'+
+    esc(base?base+" (.jpg or .png) – "+(label||"image")+" coming soon":"No image set")+'</span></div>'}
+function hydrate(root){
+  root.querySelectorAll(".pimg[data-src]").forEach(function(box){
+    tryLoad(box.dataset.src,function(url){
+      if(!url||box.querySelector("img"))return;
+      var im=new Image();im.alt=box.dataset.alt||"";im.src=url;box.appendChild(im)})})}
 function has(f,t,i){return M[f.id][t]&&M[f.id][t][i]}
 function inCat(f){return st.cat==="All"||f.group.indexOf(st.cat)===0}
 function catLabel(v){return CATS.filter(function(c){return c.v===v})[0].label}
+function idxList(){return st.idx==="All"?IDX:[st.idx]}
 function baseVal(){return parseFloat($("base").value)||0}
 function priceOf(m){return Math.ceil(Math.round(baseVal()*m)/ROUND_UP_TO)*ROUND_UP_TO}
-function lead(f,t){
+function lead(f,t,i){
   var k=f.id+t;
   if(LEADS[k]!=null)return LEADS[k];
-  if(INDEX_LEAD[st.idx]!=null&&INDEX_LEAD_EXEMPT.indexOf(f.id)<0)return INDEX_LEAD[st.idx];
+  if(INDEX_LEAD[i]!=null&&INDEX_LEAD_EXEMPT.indexOf(f.id)<0)return INDEX_LEAD[i];
   var cat=f.group.split(" · ")[0],b=(LEAD_BASE[cat]||LEAD_BASE.Progressive)[t];
   return b+(PRODUCT_EXTRA[f.id]||0)}
-function leadDate(n){var d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);
-  var w=d.getDay();if(w===6)d.setDate(d.getDate()+2);else if(w===0)d.setDate(d.getDate()+1);return d}
+function leadDate(n){var d=new Date();d.setHours(12,0,0,0);
+  // count working days only: each loop adds one calendar day and only counts it if it is Mon to Fri
+  while(n>0){d.setDate(d.getDate()+1);var w=d.getDay();if(w!==0&&w!==6)n--}
+  return d}
 function fmtShort(d){return d.toLocaleDateString("en-GB",{day:"numeric",month:"short"})}
 
-function chips(el,arr,key,avail,lab){el.innerHTML="";
-  arr.forEach(function(x){var b=document.createElement("button");b.className="chip";b.textContent=lab?lab(x):x;
-    b.setAttribute("aria-pressed",st[key]===x);if(avail&&!avail(x))b.disabled=true;
-    b.onclick=function(){st[key]=x;render()};el.appendChild(b)})}
+function chips(el,arr,key,avail,lab){
+  // build the track once so the thumb can slide between selections
+  if(!el.dataset.built){el.classList.add("seg");el.innerHTML="";
+    arr.forEach(function(x){var b=document.createElement("button");b.className="chip";b.textContent=lab?lab(x):x;
+      b._v=x;b.onclick=function(){st[key]=x;render()};el.appendChild(b)});
+    var t=document.createElement("div");t.className="thumb";el.appendChild(t);el.dataset.built=1}
+  var th=el.querySelector(".thumb"),sel=null;
+  el.querySelectorAll(".chip").forEach(function(b){var on=st[key]===b._v;
+    b.setAttribute("aria-pressed",on);b.disabled=!!(avail&&!avail(b._v));if(on)sel=b});
+  if(sel){th.style.opacity=1;th.style.width=sel.offsetWidth+"px";th.style.transform="translateX("+sel.offsetLeft+"px)"}else th.style.opacity=0}
 
 function render(){
   var fams=FAMILIES.filter(inCat);
-  var okT=function(t){return fams.some(function(f){return has(f,t,st.idx)})};
-  var okI=function(i){return fams.some(function(f){return TYPES.some(function(t){return has(f,t,i)})})};
+  var okT=function(t){return fams.some(function(f){return idxList().some(function(i){return has(f,t,i)})})};
+  var okI=function(i){return i==="All"||fams.some(function(f){return TYPES.some(function(t){return has(f,t,i)})})};
   if(!okI(st.idx))st.idx=IDX.filter(okI)[0]||st.idx;
   if(st.typ!=="All"&&!okT(st.typ))st.typ="All";
   chips($("cat"),CATS.map(function(c){return c.v}),"cat",null,catLabel);
-  chips($("idx"),IDX,"idx",okI);
+  chips($("idx"),["All"].concat(IDX),"idx",okI);
   chips($("typ"),["All"].concat(TYPES),"typ",function(t){return t==="All"||okT(t)});
   list()}
 
 function list(){
-  var cur=esc($("cur").value);
+  var cur=esc($("cur").value),all=st.idx==="All",idxs=idxList();
   var want=TYPES.filter(function(t){return st.typ==="All"||t===st.typ});
-  var shown=FAMILIES.filter(function(f){return inCat(f)&&want.some(function(t){return has(f,t,st.idx)})});
+  // every type + index combination that exists for a product
+  var combos=function(f){var r=[];want.forEach(function(t){idxs.forEach(function(i){if(has(f,t,i))r.push([t,i])})});return r};
+  var shown=FAMILIES.filter(function(f){return inCat(f)&&combos(f).length});
+  // single index: keep the same columns on every row so prices line up
   var ts=want.filter(function(t){return shown.some(function(f){return has(f,t,st.idx)})});
-  $("title").textContent=(st.typ==="All"?"All lenses":st.typ+" lenses")+(st.cat==="All"?"":" · "+st.cat)+" · Index "+st.idx;
   var g=$("grid");g.innerHTML="";
-  if(!shown.length){g.innerHTML='<div class="panel">No products at this index.</div>';return}
+  if(!shown.length){g.innerHTML='<div class="panel">No products here.</div>';return}
   shown.forEach(function(f){
-    var c=document.createElement("details");c.className="card";c.open=!!openS[f.id];
+    var c=document.createElement("details");c.className="card"+(all?" all":"");c.open=!!openS[f.id];
     c.ontoggle=function(){openS[f.id]=c.open};
+    var items=all?combos(f):ts.map(function(t){return [t,st.idx]});
     var cols="";
-    ts.forEach(function(t){
-      if(!has(f,t,st.idx)){cols+='<div class="col na"><div class="tag">'+t+'</div><div class="price">—</div></div>';return}
-      var n=lead(f,t),d=leadDate(n);
-      cols+='<div class="col"><div class="tag">'+t+'</div><div class="price"><span>'+cur+'</span>'+priceOf(M[f.id][t][st.idx]).toLocaleString()+'</div><div class="rd">'+n+' days · '+fmtShort(d)+'</div></div>'});
+    items.forEach(function(p){
+      var t=p[0],i=p[1];
+      if(!has(f,t,i)){cols+='<div class="col na"><div class="tag">'+t+' '+i+'</div><div class="price">—</div></div>';return}
+      var n=lead(f,t,i),d=leadDate(n);
+      cols+='<div class="col"><div class="tag">'+t+' '+i+'</div><div class="price"><span>'+cur+'</span>'+priceOf(M[f.id][t][i]).toLocaleString()+'</div><div class="rd">'+n+' days · '+fmtShort(d)+'</div></div>'});
     c.innerHTML='<summary><div><div class="name">'+esc(f.name)+'</div><div class="tag">'+esc(f.group)+'</div></div><div class="cols">'+cols+'</div></summary>'+
       '<div class="detail">'+slot(IMG[f.id]||"",f.name,"","image")+'</div>';
-    g.appendChild(c)})}
+    g.appendChild(c)});hydrate(g)}
 
 // banner, lens guide and background
-$("banner").innerHTML=slot(SITE.banner,"Pentax","banner","banner");
+function initBanner(){
+  var box=document.createElement("div"),sp=document.createElement("span"),dots=document.createElement("div");
+  box.className="pimg banner";dots.className="dots";
+  sp.textContent=SITE.banner.length?SITE.banner[0]+" (.jpg or .png) – banner images coming soon":"No image set";
+  box.appendChild(sp);box.appendChild(dots);$("banner").appendChild(box);
+  var live=[],cur=0,timer;
+  function paint(){live.forEach(function(im,i){im.classList.toggle("on",i===cur)});dots.innerHTML="";
+    if(live.length>1)live.forEach(function(_,i){var d=document.createElement("button");d.className="dot"+(i===cur?" on":"");
+      d.setAttribute("aria-label","Banner "+(i+1));d.onclick=function(){cur=i;paint();restart()};dots.appendChild(d)})}
+  function restart(){clearInterval(timer);timer=setInterval(function(){if(live.length>1){cur=(cur+1)%live.length;paint()}},BANNER_SECONDS*1000)}
+  // only images that actually load are added, so missing files never leave a gap
+  SITE.banner.forEach(function(base,i){tryLoad(base,function(url){
+    if(!url)return;
+    var im=new Image();im.className="bs";im.alt="Pentax banner "+(i+1);im.src=url;
+    box.insertBefore(im,dots);live.push(im);paint()})});
+  restart()}
+initBanner();
 $("guide").innerHTML=GUIDE.map(function(x){
-  return '<div class="tile">'+slot(x.img,x.title,"cover","image")+'<div class="tb"><h3>'+esc(x.title)+'</h3><p>'+esc(x.text)+'</p></div></div>'}).join("");
-if(SITE.background){var bi=new Image();bi.onload=function(){$("bg").style.backgroundImage='url("'+SITE.background+'")'};bi.src=SITE.background}
+  return '<div class="tile">'+slot(x.img,x.title,"cover","image")+'<div class="tb"><h3>'+esc(x.title)+'</h3><p>'+esc(x.text)+'</p><div class="more">Tap to enlarge ⤢</div></div></div>'}).join("");
+
+// lightbox: tap a lens guide panel to see it almost full page with a bigger image
+var lbI=0;
+function lbShow(i){
+  lbI=(i+GUIDE.length)%GUIDE.length;var x=GUIDE[lbI],box=$("lbimg");
+  $("lbt").textContent=x.title;$("lbd").textContent=x.text;
+  box.textContent=x.img?"Loading…":"No image set";
+  if(x.img)tryLoad(x.img,function(u){
+    if(GUIDE[lbI]!==x)return;
+    if(u){box.textContent="";var im=new Image();im.alt=x.title;im.src=u;box.appendChild(im)}
+    else box.textContent=x.img+" (.jpg or .png) – image coming soon"})}
+function lbOpen(i){var lb=$("lb");lb.hidden=false;lbShow(i);
+  requestAnimationFrame(function(){lb.classList.add("show")});document.body.style.overflow="hidden";$("lbx").focus()}
+function lbClose(){var lb=$("lb");lb.classList.remove("show");document.body.style.overflow="";
+  setTimeout(function(){if(!lb.classList.contains("show"))lb.hidden=true},260)}
+$("lbx").onclick=lbClose;
+$("lbp").onclick=function(){lbShow(lbI-1)};
+$("lbnx").onclick=function(){lbShow(lbI+1)};
+$("lb").onclick=function(e){if(e.target===this)lbClose()};
+document.addEventListener("keydown",function(e){
+  if($("lb").hidden)return;
+  if(e.key==="Escape")lbClose();else if(e.key==="ArrowLeft")lbShow(lbI-1);else if(e.key==="ArrowRight")lbShow(lbI+1)});
+$("guide").querySelectorAll(".tile").forEach(function(t,i){
+  t.tabIndex=0;t.setAttribute("role","button");t.onclick=function(){lbOpen(i)};
+  t.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();lbOpen(i)}}});
+hydrate($("guide"));
+if(SITE.background)tryLoad(SITE.background,function(u){if(u)$("bg").style.backgroundImage='url("'+u+'")'});
 
 $("base").value=BASE_DEFAULT;
 $("base").addEventListener("input",list);
 $("cur").addEventListener("input",list);
 render();
+window.addEventListener("resize",render);
 </script>
 </body>
 </html>
