@@ -14,7 +14,7 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 #bg{position:fixed;inset:0;z-index:-1;background-size:cover;background-position:center}
 #bg::after{content:"";position:absolute;inset:0;background:var(--bg);opacity:.5}
-.wrap{max-width:1000px;margin:0 auto;padding:20px 16px 40px}
+.wrap{zoom:.85;max-width:1000px;margin:0 auto;padding:20px 16px 40px}
 .hdr{background:color-mix(in srgb,var(--bg) 88%,transparent);border-radius:12px;padding:10px 14px;margin:14px 0 16px}
 h1{margin:0;font-size:22px;color:var(--pri);letter-spacing:.02em}
 .sub{color:var(--mute);margin:-5px 0 0}
@@ -239,7 +239,7 @@ var FAMILIES = [
   {id:"edge",     name:"Allfocus Edge",       group:"Progressive · Premium Personalised Wide View"},
   {id:"vista",    name:"Allfocus Vista",      group:"Progressive · Premium Wide View"},
   {id:"pro",      name:"Allfocus Pro",        group:"Progressive · Premium Freeform"},
-  {id:"allfocus", name:"Allfocus Flex",      group:"Progressive · Entry Level Freeform"},
+  {id:"allfocus", name:"Allfocus Flex",      group:"Progressive · Standard Freeform"},
   {id:"office",   name:"Office View",         group:"Functional · Freeform"},
   {id:"energy",   name:"Relieve",             group:"Functional · Freeform Speciality"},
   {id:"das",      name:"Ultra Single Vision", group:"Single Vision · Double Aspheric"},
