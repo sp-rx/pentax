@@ -174,14 +174,14 @@ input[type=number],input[type=text]{font-size:13.5px;padding:12px 14px;width:190
    ============================================================ */
 var IMG_BASE = "https://sp-rx.github.io/pentax/";   // where the images live on GitHub
 var IMG_EXTS = [".jpg",".png",".jpeg",".JPG",".PNG",".webp"];   // tried in this order, so a .jpg or .png upload both work
-var BANNER_SECONDS = 5;                              // banner changes every 5 seconds
+var BANNER_SECONDS = 3;                              // banner changes every 3 seconds
 function P(n){return IMG_BASE+"p"+n}   // no extension: P(5) = https://sp-rx.github.io/pentax/p5 (.jpg or .png is found automatically)
 /* FILE PLAN (upload these names to the GitHub folder)
    p1 to p4   banner slides          p5          page background
    p6 to p14  product images (see section 3)
    p15 to p17 lens guide (Sensity, Polarised, Aspheric) */
 var SITE = {
-  banner:     [P(5), P(2), P(3), P(4)],       // rotating banner (best size about 1500 × 500); add or remove P(n) entries as needed
+  banner:     [P(19), P(2), P(3), P(4), P(5)],       // rotating banner (best size about 1500 × 500); add or remove P(n) entries as needed
   background: P(0)    // page background (shows behind the cards, softly faded)
 };
 
@@ -190,14 +190,8 @@ var GUIDE = [
    text:"Sensity lenses darken automatically in sunlight and clear again indoors, so one pair works both inside and out."},
   {title:"Polarised lenses", img:P(16),
    text:"Polarised lenses cut glare from reflective surfaces such as water for sharper and more comfortable vision outdoors."},
-  {title:"Aspheric lenses",  img:P(17),
-   text:"Aspheric lenses use a flatter, more gradual curve, making them slimmer and lighter with less edge distortion."},
   {title:"Progressive lenses",  img:P(18),
-   text:"Progressive lenses come in a variety of design and technology to suit your needs."},
-  {title:"Pentax History",  img:P(19),
-   text:"Over a 100 years of history, Pentax has made lenses from camera to ophthalmics for consumers worldwide."},
-  {title:"Why Choose Pentax",  img:P(20),
-   text:"Pentax lenses uses wide-view imaging technology to achieve clearer vision all around."}
+   text:"Progressive lenses come in a variety of design and technology to suit your needs."}
 ];
 
 /* ============================================================
@@ -244,9 +238,9 @@ var FAMILIES = [
   {id:"allfocus", name:"Allfocus Flex",       group:"Progressive · HD Vision Technology"},
   {id:"office",   name:"Desktop View",        group:"Functional · Mid and Near View"},
   {id:"energy",   name:"Vision Relax",        group:"Functional · Far and Near View"},
-  {id:"das",      name:"Ultra Single Vision", group:"Single Vision · Double Aspheric"},
-  {id:"asp",      name:"Custom Single Vision",group:"Single Vision · Aspheric"},
-  {id:"stock",    name:"Single Vision Start", group:"Single Vision · Stock"}
+  {id:"das",      name:"Ultra Single Vision", group:"Single Vision Double Aspheric · Reduce Almost All Distortion"},
+  {id:"asp",      name:"Custom Single Vision",group:"Single Vision Aspheric · Reduce Swim"},
+  {id:"stock",    name:"Single Vision Start", group:"Single Vision Stock · Clear "}
 ];
 
 /* ============================================================
@@ -262,8 +256,8 @@ var IMG = {
   energy:   P(11),
   // Single vision
   das:      P(12),
-  asp:      P(13),
-  stock:    P(14)
+  asp:      P(12),
+  stock:    P(12)
 };
 
 /* ============================================================
