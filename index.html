@@ -49,7 +49,8 @@ input[type=number],input[type=text]{font:inherit;color:var(--ink);background:var
 .price{font-size:16.5px;font-weight:700;color:var(--pri)}
 .price span{font-size:9px;font-weight:500;color:var(--mute);margin-right:3px}
 .col.na .price{color:var(--mute);font-weight:400}
-.rd{font-size:8.25px;color:var(--mute)}
+.rd,.ref{font-size:8.25px;color:var(--mute);letter-spacing:0.1em}
+.ref{min-height:1em}
 /* "All" index view: same row layout, prices stay on the right and wrap into extra rows */
 .card.all .cols{flex:2 1 200px;flex-wrap:wrap;row-gap:12px}
 .detail{padding:0 16px 16px}
@@ -113,7 +114,7 @@ input[type=number],input[type=text]{font-size:13.5px;padding:12px 14px;width:190
 .cols{flex-wrap:nowrap;gap:0px}
 .col{min-width:112px}
 .price{font-size:19.5px}
-.rd{font-size:9.75px}
+.rd,.ref{font-size:9.75px;letter-spacing:0.1em}
 .detail{padding:0 22px 22px}
 .pimg{max-width:640px;aspect-ratio:3/4}
 .gtiles{grid-template-columns:repeat(3,1fr)}
@@ -197,7 +198,7 @@ var GUIDE = [
 /* ============================================================
    1. SETTINGS
    ============================================================ */
-var BASE_DEFAULT = 2100 * 1.3;   // Allfocus Edge Clear 1.50 INC 2.0, the one price everything is tied to
+var BASE_DEFAULT = 2300 * 1.3;   // Allfocus Edge Clear 1.50 INC 2.0, the one price everything is tied to
 var ROUND_UP_TO  = 50;
 var TYPES = ["Clear","Sensity","Polarised"];
 var IDX   = ["1.55","1.60","1.67","1.74"];
@@ -311,9 +312,73 @@ Sensity: {"1.55":0.38}
 };
 
 /* ============================================================
+   4b. COST PRICES (same layout as M: product → lens type → index → cost)
+       Type your own cost in each slot. 0 = no reference number shown.
+       Allfocus Edge is filled from the chart (INC 2.0 column).
+       Whole numbers only.
+   ============================================================ */
+var COST = {
+edge:{
+  Clear:       {"1.55":490,"1.59":540,"1.60":570,"1.67":630,"1.74":750},
+  Sensity:     {"1.55":660,"1.59":710,"1.60":740,"1.67":800},
+  Polarised:   {"1.55":690,"1.59":790,"1.60":870}
+},
+vista:{
+  Clear:       {"1.55":420,"1.59":470,"1.60":500,"1.67":560,"1.74":680},
+  Sensity:     {"1.55":590,"1.59":640,"1.60":670,"1.67":730},
+  Polarised:   {"1.55":620,"1.59":720,"1.60":800}
+},
+pro:{
+  Clear:       {"1.50":280,"1.55":300,"1.59":330,"1.60":360,"1.67":420,"1.74":540},
+  Sensity:     {"1.50":450,"1.55":470,"1.59":500,"1.60":530,"1.67":590},
+  Polarised:   {"1.50":480,"1.55":480,"1.59":580,"1.60":660}
+},
+allfocus:{
+  Clear:       {"1.50":250,"1.55":270,"1.59":300,"1.60":330,"1.67":390,"1.74":510},
+  Sensity:     {"1.50":420,"1.55":440,"1.59":470,"1.60":500,"1.67":560},
+  Polarised:   {"1.50":450,"1.55":450,"1.59":550,"1.60":630}
+},
+office:{
+  Clear:       {"1.50":220,"1.55":240,"1.59":280,"1.60":300,"1.67":360}
+},
+energy:{
+  Clear:       {"1.50":200,"1.55":220,"1.59":250,"1.60":280,"1.67":340,"1.74":460},
+  Sensity:     {"1.50":370,"1.55":390,"1.59":420,"1.60":450,"1.67":510},
+  Polarised:   {"1.50":400,"1.55":400,"1.59":500,"1.60":580}
+},
+das:{
+  Clear:       {"1.55":290,"1.60":370,"1.67":450,"1.74":600},
+  Sensity:     {"1.55":460,"1.60":540,"1.67":620}
+},
+asp:{
+  Clear:       {"1.50":170,"1.55":190,"1.59":240,"1.60":240,"1.67":320,"1.74":400},
+  Sensity:     {"1.50":340,"1.55":360,"1.60":410,"1.67":490},
+  Polarised:   {"1.50":370,"1.55":490,"1.59":0,"1.60":540}
+},
+stock:{
+  Clear:       {"1.55":40,"1.60":60,"1.67":90,"1.74":220},
+  Sensity:     {"1.55":190}
+}
+};
+
+/* Reference number = 3 filler digits + cost + 1 position digit.
+   The position digit says where to start reading (4 = from the 4th digit).
+   Example: cost 470 -> 3 filler digits + 470 + 4, e.g. 5834704. Read from the 4th digit: 470.
+   The last digit is a pointer only, so the cost runs from the 4th digit up to (not including) the last digit.
+   The filler comes from the product name, so it stays the same on every refresh. */
+var REF_START = 4;
+function refNo(f,t,i){
+  var c=COST[f.id]&&COST[f.id][t]&&COST[f.id][t][i];
+  if(!c)return "";
+  var s=f.id+t+i,h=0;
+  for(var k=0;k<s.length;k++)h=(h*31+s.charCodeAt(k))>>>0;
+  var r=String(h%1000);while(r.length<3)r="0"+r;
+  return r+c+REF_START}
+
+/* ============================================================
    5. PAGE LOGIC (no need to edit below)
    ============================================================ */
-var st={idx:"1.55",typ:"All",cat:"Single Vision"},openS={};
+var st={idx:"All",typ:"Clear",cat:"Single Vision"},openS={};
 var $=function(i){return document.getElementById(i)};
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 var resolved={};   // remembers which file name worked for each image
@@ -393,7 +458,7 @@ function list(){
       var t=p[0],i=p[1];
       if(!has(f,t,i)){cols+='<div class="col na"><div class="tag">'+t+' '+i+'</div><div class="price">—</div></div>';return}
       var n=lead(f,t,i),d=leadDate(n);
-      cols+='<div class="col"><div class="tag">'+t+' '+i+'</div><div class="price"><span>'+cur+'</span>'+priceOf(M[f.id][t][i]).toLocaleString()+'</div><div class="rd">'+n+' days · '+fmtShort(d)+'</div></div>'});
+      cols+='<div class="col"><div class="tag">'+t+' '+i+'</div><div class="price"><span>'+cur+'</span>'+priceOf(M[f.id][t][i]).toLocaleString()+'</div><div class="rd">'+n+' days · '+fmtShort(d)+'</div><div class="ref">'+refNo(f,t,i)+'</div></div>'});
     c.innerHTML='<summary><div><div class="name">'+esc(f.name)+'</div><div class="tag">'+esc(f.group)+'</div></div><div class="cols">'+cols+'</div></summary>'+
       '<div class="detail">'+slot(IMG[f.id]||"",f.name,"","image")+'</div>';
     g.appendChild(c)});hydrate(g)}
